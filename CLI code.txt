@@ -1,0 +1,99 @@
+# =================a==================================
+# Previous raw implementation to be used in the new implementation and info
+# ===================================================
+# base_path = "C:\\Users\\ww\\Desktop\\Python-learning\\simple\\disk"
+# while True:
+#     allowed_commands = ["ls", "cd", "mkdir", "touch", "rm"]
+#     path_lib_pointer = Path(f"{current_path}")
+#     in_input = input(f"{current_path}: ").lower()
+#
+#     comset = in_input.split()
+#     comlen = len(comset)
+#     com = comset[0].strip()
+#
+#     # Basic guard clauses
+#     if (comlen > 2) or comlen <= 0 or com not in allowed_commands:
+#         print("Wrong command usage: Either wrong command or unsupported number of arguments.")
+#         continue
+#
+#     # Command specific guard clauses
+#     if com == "ls" and comlen != 1:
+#         print("No arguments allowed for the ls command!")
+#         continue
+#
+#     if (com == "cd" or com == "mkdir" or com == "touch" or com == "rm") and comlen != 2:
+#         print("Arguments not given for the cd command! Usage: <command> <argument>")
+#         continue
+#
+#     # Commands code
+#     if com == "ls":
+#         for child in path_lib_pointer.iterdir():
+#             if child.is_dir():
+#                 print(f"[Folder] {child}")
+#             elif child.is_file():
+#                 print(f"[file] {child}")
+#
+#     if com == "cd":
+#         nf_dir = comset[1]
+#
+#         if nf_dir == "..":
+#             if current_path == def_path:
+#                 print(f"This environment is limited to: {def_path}")
+#                 continue
+#
+#             path_parts = current_path.split("\\")
+#             path_parts.pop()
+#
+#             prev_path = "\\".join(path_parts)
+#             current_path = prev_path
+#             continue
+#
+#         ntp = current_path + f"\\{nf_dir}"
+#         if not os.path.exists(ntp):
+#             print("Wrong Path")
+#             continue
+#
+#         current_path = ntp
+#         print(f"Currently in: {ntp}")
+#
+#     if com == "mkdir":
+#         fl_name = comset[1]
+#         ntp = current_path + f"\\{fl_name}"
+#         print(ntp)
+#         if os.path.exists(ntp):
+#             print("Sorry the folder already exists.")
+#             continue
+#         os.mkdir(ntp)
+#         print(f"Folder with the name: {fl_name} created successfully.")
+#
+#     if com == "touch":
+#         file_name = comset[1]
+#         ntp = current_path + f"\\{file_name}"
+#         print(ntp)
+#         if os.path.exists(ntp):
+#             print(f"Sorry the folder {file_name} already exists.")
+#             continue
+#         with open(os.path.join(ntp), "w") as file:
+#             pass
+#         print(f"Folder with the name: {file_name} created successfully.")
+#
+#     if com == "rm":
+#         file_name = comset[1]
+#         ntp = current_path + f"\\{file_name}"
+#         if not os.path.exists(ntp):
+#             print(f"Sorry but the folder/file with that name \"{file_name}\" doesn't exists.")
+#             continue
+#         if os.path.isfile(ntp):
+#             print("Deleted ")
+#             os.remove(ntp)
+#             continue
+#         if os.listdir(ntp):
+#             print("This directory contains item. You can't delete it.")
+#             continue
+#
+#         os.chmod(ntp, 0o777)
+#         os.remove(ntp)
+#
+# if "__main__" == __name__:
+#     print("hi")
+
